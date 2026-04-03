@@ -30,7 +30,7 @@ class Example {
 new Example().ping();
 
 // -------- TODO: turn this into a decorator factory --------
-function loggedMethod(_headMessage = "LOG:") {
+function loggedMethod(headMessage = "LOG:") {
   return function actualDecorator(
     originalMethod: any,
     context: ClassMethodDecoratorContext,
