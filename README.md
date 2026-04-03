@@ -5,14 +5,11 @@ This repo follows the same format as the earlier labs:
 - each exercise lives in `src/`
 - each exercise prints deterministic output
 - `npm run test` runs the student files and diffs them against the expected output in `solution/`
-- `teacher_solution_src/` contains completed reference implementations
-- `npm run teacher:test` runs the teacher versions directly
 
 ## Setup
 
 ```bash
 npm install
-npm run teacher:test
 ```
 
 This lab uses the **new standard decorators model** supported by TypeScript 5.0+.
@@ -32,20 +29,6 @@ This lab is about **metaprogramming**, but the exercises focus almost entirely o
    - use `addInitializer(...)` for per-instance setup
    - implement a decorator that records method names into an existing per-instance array
    - stack it with another decorator that changes the return value
-
-## Teacher solutions
-
-Run everything:
-```bash
-npm run teacher:test
-```
-
-Or individually:
-```bash
-npm run teacher:ex01
-npm run teacher:ex02
-npm run teacher:ex03
-```
 
 ## Exercise 1 — `@loggedMethod`
 
@@ -97,9 +80,4 @@ npm run ex03
 Student files:
 ```bash
 npm run test
-```
-
-Teacher files:
-```bash
-npm run teacher:test
 ```
