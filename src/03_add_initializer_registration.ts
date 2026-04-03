@@ -2,24 +2,24 @@
  * Exercise 3 — `addInitializer(...)` + decorator stacking
  *
  * In this file you will:
- * - see a worked example where `addInitializer(...)` updates an existing instance field
- * - implement a decorator that records method names into an existing array on each instance
+ * - see a worked example where `addInitializer(...)` updates a new instance field
+ * - implement a decorator that records method names into a new array on each instance
  * - stack that decorator with another decorator that changes the return value
  *
- * This exercise intentionally does NOT use `.bind(...)`.
+ * AI Disclaimer: Some portions of these examples and comments were generated
+ * using AI tools.
  */
 
 // -------- Example: addInitializer can update an existing field --------
-function countSetup(_originalMethod: any, context: ClassMethodDecoratorContext) {
+function countSetup(originalMethod: any, context: ClassMethodDecoratorContext) {
   context.addInitializer(function () {
     const self = this as any;
+    self.setupCount ??= 0;
     self.setupCount += 1;
   });
 }
 
 class ExampleCounter {
-  setupCount = 0;
-
   @countSetup
   ping() {
     return "ping";
@@ -27,13 +27,13 @@ class ExampleCounter {
 }
 
 const exampleCounter = new ExampleCounter();
-console.log("example setup count:", exampleCounter.setupCount);
+console.log("example setup count:", (exampleCounter as any).setupCount);
 
 // -------- Provided: a working decorator that changes string results --------
 function suffixResult(suffix = "!") {
   return function actualDecorator(
     originalMethod: any,
-    _context: ClassMethodDecoratorContext,
+    context: ClassMethodDecoratorContext,
   ) {
     return function replacementMethod(this: any, ...args: any[]) {
       const result = originalMethod.call(this, ...args);
@@ -43,12 +43,15 @@ function suffixResult(suffix = "!") {
 }
 
 // -------- TODO: implement registerAction --------
-function registerAction(_originalMethod: any, _context: ClassMethodDecoratorContext) {
+function registerAction(
+  originalMethod: any,
+  context: ClassMethodDecoratorContext,
+) {
   // TODO:
   // 1. Read the method name from the context object.
   // 2. Reject private methods.
   // 3. Use addInitializer(...) so that each instance pushes the decorated
-  //    method name into its existing `registeredActions` array.
+  //    method name into a new `registeredActions` array.
   //
   // Important:
   // - do NOT use .bind(...)
@@ -57,8 +60,6 @@ function registerAction(_originalMethod: any, _context: ClassMethodDecoratorCont
 }
 
 class ActionPanel {
-  registeredActions: string[] = [];
-
   // This method should be registered, and its returned string should be changed.
   @registerAction
   @suffixResult("!")
@@ -73,7 +74,7 @@ class ActionPanel {
   }
 
   actionSummary() {
-    return this.registeredActions.join(",");
+    return (this as any).registeredActions.join(",");
   }
 }
 

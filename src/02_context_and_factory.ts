@@ -6,10 +6,17 @@
  * - use `ClassMethodDecoratorContext`
  * - turn `loggedMethod` into a decorator factory
  * - customize logging prefixes like `@loggedMethod("⚠️")`
+ *
+ * AI Disclaimer: Some portions of these examples and comments were generated
+ * using AI tools.
+ *
  */
 
 // -------- Example: the context knows the method name --------
-function announceName(_originalMethod: any, context: ClassMethodDecoratorContext) {
+function announceName(
+  originalMethod: any,
+  context: ClassMethodDecoratorContext,
+) {
   console.log("example method name:", String(context.name));
 }
 
@@ -24,7 +31,10 @@ new Example().ping();
 
 // -------- TODO: turn this into a decorator factory --------
 function loggedMethod(_headMessage = "LOG:") {
-  return function actualDecorator(originalMethod: any, _context: ClassMethodDecoratorContext) {
+  return function actualDecorator(
+    originalMethod: any,
+    context: ClassMethodDecoratorContext,
+  ) {
     // TODO:
     // 1. use the real method name from context.name
     // 2. log with the configured prefix

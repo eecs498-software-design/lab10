@@ -5,10 +5,16 @@
  * - look at one tiny worked example of wrapping behavior
  * - implement a method decorator that logs before and after a method call
  * - preserve `this`, arguments, and the original return value
+ * 
+ * AI Disclaimer: Some portions of these examples and comments were generated
+ * using AI tools.
+ * 
  */
 
 // -------- Example: ordinary wrapper function --------
-function wrapWithLogs<Args extends any[], Return>(fn: (...args: Args) => Return) {
+function wrapWithLogs<Args extends any[], Return>(
+  fn: (...args: Args) => Return,
+) {
   return (...args: Args): Return => {
     console.log("WRAP: before");
     const result = fn(...args);
@@ -21,7 +27,10 @@ const wrappedAdd = wrapWithLogs((a: number, b: number) => a + b);
 console.log("example result:", wrappedAdd(2, 4));
 
 // -------- TODO: implement the decorator --------
-function loggedMethod(originalMethod: any, _context: ClassMethodDecoratorContext) {
+function loggedMethod(
+  originalMethod: any,
+  context: ClassMethodDecoratorContext,
+) {
   // TODO:
   // Return a replacement method that:
   // 1. logs "LOG: Entering method."
