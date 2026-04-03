@@ -1,0 +1,4 @@
+example setup count: 1
+registered actions: save,cancel
+save result: save!
+cancel result: cancel

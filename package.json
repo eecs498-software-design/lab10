@@ -1,0 +1,22 @@
+{
+  "name": "decorators-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run ex01 && npm run ex02 && npm run ex03 && npm run diff",
+    "ex01": "tsx src/01_logged_method.ts > out/01_logged_method.txt",
+    "ex02": "tsx src/02_context_and_factory.ts > out/02_context_and_factory.txt",
+    "ex03": "tsx src/03_add_initializer_registration.ts > out/03_add_initializer_registration.txt",
+    "diff": "diff -rs out solution",
+    "teacher:ex01": "tsx teacher_solution_src/01_logged_method.ts",
+    "teacher:ex02": "tsx teacher_solution_src/02_context_and_factory.ts",
+    "teacher:ex03": "tsx teacher_solution_src/03_add_initializer_registration.ts",
+    "teacher:test": "npm run teacher:ex01 && npm run teacher:ex02 && npm run teacher:ex03"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.2"
+  }
+}

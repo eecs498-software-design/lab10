@@ -1,0 +1,6 @@
+WRAP: before
+WRAP: after
+example result: 6
+LOG: Entering method.
+Hello, my name is Ron.
+LOG: Exiting method.

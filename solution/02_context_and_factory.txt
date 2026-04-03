@@ -1,0 +1,5 @@
+example method name: ping
+ping body
+⚠️ Entering method 'placeOrder'.
+Placing order for mug
+⚠️ Exiting method 'placeOrder'.
